@@ -1,3 +1,12 @@
-<div class="container">
-  <h1>{{ title }}</h1>
+<div class="app-shell">
+  <app-sidebar
+    [selectedNoteId]="selectedId"
+    (selectNote)="onSelect($event)"
+    (createRequested)="onCreateNote()"
+    (deleteRequested)="onDeleteNote($event)"
+  ></app-sidebar>
+
+  <app-note-editor
+    [noteId]="selectedId"
+  ></app-note-editor>
 </div>

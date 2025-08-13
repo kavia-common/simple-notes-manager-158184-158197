@@ -1,0 +1,37 @@
+<aside class="sidebar" role="navigation" aria-label="Notes navigation">
+  <div class="sidebar-header">
+    <h1 class="brand">Notes</h1>
+    <button class="create-btn" (click)="onCreate()" aria-label="Create new note" title="Create new note">
+      + New
+    </button>
+  </div>
+
+  <div class="search">
+    <label for="search-input" class="sr-only">Search notes</label>
+    <input
+      id="search-input"
+      type="search"
+      placeholder="Search notes..."
+      [ngModel]="query()"
+      (ngModelChange)="onSearchChange($event)"
+      aria-label="Search notes"
+    />
+  </div>
+
+  <ul class="note-list" role="list">
+    <li
+      class="note-item"
+      role="listitem"
+      *ngFor="let note of filteredNotes$ | async; trackBy: trackById"
+      [class.active]="note.id === selectedNoteId"
+      (click)="onSelect(note)"
+      [attr.aria-selected]="note.id === selectedNoteId"
+    >
+      <div class="note-title" title="{{ note.title }}">{{ note.title || 'Untitled' }}</div>
+      <div class="note-meta">{{ note.updatedAt | date: 'short' }}</div>
+      <button class="delete-btn" (click)="onDelete(note, $event)" aria-label="Delete note" title="Delete note">
+        ✕
+      </button>
+    </li>
+  </ul>
+</aside>

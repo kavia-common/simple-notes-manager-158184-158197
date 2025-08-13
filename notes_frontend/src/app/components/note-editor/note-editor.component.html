@@ -1,0 +1,28 @@
+<section class="editor" role="main" aria-label="Note editor">
+  <ng-container *ngIf="noteId; else emptyState">
+    <div class="editor-toolbar">
+      <input
+        type="text"
+        class="title-input"
+        placeholder="Note title"
+        [(ngModel)]="titleModel"
+        aria-label="Note title"
+      />
+      <button class="save-btn" (click)="onSave()" aria-label="Save note">Save</button>
+    </div>
+
+    <textarea
+      class="content-input"
+      placeholder="Start writing..."
+      [(ngModel)]="contentModel"
+      aria-label="Note content"
+    ></textarea>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="empty">
+      <h2>Select or create a note</h2>
+      <p>Your notes will appear here. Choose a note from the left or create a new one.</p>
+    </div>
+  </ng-template>
+</section>

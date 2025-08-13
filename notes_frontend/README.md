@@ -1,59 +1,46 @@
-# Angular
+# Angular Notes Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.1.
+This app implements a modern, accessible Notes UI:
+- Sidebar with search, quick create, list of notes (sorted by last updated)
+- Main editor panel to view/edit notes
+- Create, edit, delete, list, view details, and search features
+- Light modern theme using the specified palette:
+  - primary: #1976D2
+  - secondary: #424242
+  - accent: #FFC107
 
-## Development server
-
-To start a local development server, run:
+## Run locally
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+By default runs on http://localhost:3000/ per angular.json config.
 
-## Code scaffolding
+## Backend integration (placeholder)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The app ships with local persistence via localStorage. All HTTP calls are prepared and clearly marked as placeholders within `NoteService`. To integrate a backend later:
 
-```bash
-ng generate component component-name
-```
+1. Expose your backend base URL using a meta tag in `src/index.html`:
+   ```html
+   <meta name="api-base-url" content="https://your-backend-host/api">
+   ```
+2. In `NoteService`, uncomment and adjust the HttpClient calls where indicated.
+3. Ensure CORS and endpoints:
+   - GET    /notes
+   - POST   /notes
+   - PUT    /notes/:id
+   - DELETE /notes/:id
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+No secrets are hardcoded. Do not edit the .env file directly. If environment variables are required for deployment, configure them per your platform and map into the meta tag above at build/deploy time.
 
-```bash
-ng generate --help
-```
+## Accessibility
 
-## Building
+- Proper roles and labels are used in sidebar and editor
+- Keyboard focus styles are clearly visible
 
-To build the project run:
+## Development notes
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Standalone components (Angular 16+ pattern)
+- HttpClient is provided for future backend use
+- SSR-safe: localStorage and document access guarded by platform checks
